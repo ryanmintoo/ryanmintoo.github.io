@@ -1,6 +1,6 @@
 :root {
-    --primaryText: #fff;
-    --secondaryText: #7c18ff;
+    --primaryText: hsl(0, 0%, 100%);
+    --secondaryText: #ff1500;
     --primary: rgba(8, 11, 181, 0.6);
     --secondary: rgba(17, 94, 176, 0.4);
     --buttonHover: rgba(17, 94, 176, 0.4);
