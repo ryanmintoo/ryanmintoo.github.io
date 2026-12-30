@@ -1,81 +1,375 @@
 <!DOCTYPE html>
-<!-- This page is adapted from w3schools "How to make a link tree website https://www.w3schools.com/howto/howto_website_create_linktree.asp" -->
 <html lang="en">
 
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <!-- Add your name below -->
-  <title>Ryan Mintoo</title>
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
-    crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ryan Mintoo | Portfolio</title>
+  <meta name="description" content="Ryan Mintoo: Computer Science student at Virginia Tech, interested in software, data and FinTech.">
+  <!-- Security: strict CSP. Only Google Fonts and the Google Maps embed are loaded from elsewhere. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; frame-src https://www.google.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Faculty+Glyphic&family=Viaoda+Libre&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
 </head>
 
-<body class="main-text-color">
-  <!-- Content container. Everything except footer goes here -->
-  <div class="container">
-    <!-- Image and name container. Put your replacement photo—which you should crop to be square—in the images folder, then change the source attribute to images/yourportraitfilename.jpg. This path says, "Look in the images folder for yourportraitfilename.jpg." Be sure to change the alt text, too. -->
-    <div class="image-container">
-      <img src="images/PFP.PNG" alt="Professional headshot of Ryan Mintoo" class="profile-image">
-    </div>
-    <div class="intro">
-      I'm <span class="name"><strong>Ryan Mintoo</strong></span>, a CS major who loves sports and music.
-    </div>
-    <div class="section-header">
-      <h1>My work</h1>
-    </div>
-    <!-- Replace the # inside of the href="#" with your links. -->
-    <div class="links-container">
-      <div class="button toggle"><i class="fab fa-medium"></i> Blog post</div>
-      <div class="slidedown">
-        <div class="description">
-          <h2>The Big Question for Coders: AI, Exponential Growth or Complete Demise?</h2>
-          <p>Exploring the impact of AI on the future of coding and software development.</p>
-          <a href="https://medium.com/@ryanmintoo/the-big-question-for-coders-ai-exponential-growth-or-complete-demise-6d2dfa6d85cc?source=friends_link&sk=6c10a8902c6c4dc2be23b99860951b1f" class="external-link" target="_blank">Read</a>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true"><symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol><symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 3 9 3 12 0v-5M22 9v6"/></symbol><symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol><symbol id="i-linkedin" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-7M12 13a2.500 2.500 0 0 1 5 0v4"/></symbol><symbol id="i-github" viewBox="0 0 24 24"><path d="M9 19c-4 1.300-4-2-6-2.500M15 21v-3.500c0-1 .1-1.400-.5-2 2.800-.3 5.500-1.400 5.500-6a4.600 4.600 0 0 0-1.300-3.200 4.200 4.200 0 0 0-.1-3.200s-1.100-.3-3.500 1.300a12 12 0 0 0-6.200 0C6.500 2.300 5.400 2.600 5.400 2.600a4.200 4.200 0 0 0-.1 3.200A4.600 4.600 0 0 0 4 9c0 4.600 2.700 5.700 5.500 6-.6.600-.6 1.200-.5 2V21"/></symbol><symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l4-1L20 7l-3-3L5 16z"/><path d="M14 7l3 3"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16"/><path d="M8 16v-4M12 16V8M16 16v-6"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></symbol><symbol id="i-coin" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9c-.5-1-1.600-1.500-3-1.500-1.700 0-3 .9-3 2.200 0 3 6 1.600 6 4.600 0 1.300-1.300 2.200-3 2.200-1.400 0-2.600-.6-3-1.700M12 5.500v13"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></symbol><symbol id="i-work" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V4h6v3M3 13h18"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.600-7 10-7 10 7 10 7-3.600 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L3 10l7 4 4 7z"/><path d="M10 14l11-11"/></symbol><symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M4 20h16"/></symbol><symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-8-4.9-8-11a4.500 4.500 0 0 1 8-2.800A4.500 4.500 0 0 1 20 9c0 6.100-8 11-8 11z"/></symbol></svg>
+
+  <main>
+
+    <!-- #SIDEBAR -->
+    <aside class="sidebar" data-sidebar>
+      <div class="sidebar-info">
+        <figure class="avatar-box">
+          <img src="images/avatar.jpg" alt="Portrait of Ryan Mintoo" width="80" height="80">
+        </figure>
+        <div class="info-content">
+          <h1 class="name">Ryan Mintoo</h1>
+          <p class="title">Computer Science Student</p>
         </div>
+        <button type="button" class="info_more-btn" data-sidebar-btn aria-expanded="false" aria-label="Show contacts">
+          <span>Show Contacts</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg>
+        </button>
       </div>
 
-      <div class="button toggle"><i class="fab fa-soundcloud"></i> Podcast</div>
-      <div class="slidedown">
-        <div class="description">
-          <h2>Digital Media's impact on VT</h2>
-          <p>Explore the positives and negatives of social media use with regard to Virginia Tech.</p>
-          <a href="https://soundcloud.com/casual-baluga/virginia-tech-and-social-media/s-GfKuMJfzSk7?utm_source=clipboard&utm_medium=text&utm_campaign=social_sharing&si=dc1f94c4f21a4864868430eef6994818" class="external-link" target="_blank">Watch</a>
-        </div>
+      <div class="sidebar-info_more">
+        <div class="separator"></div>
+        <ul class="contacts-list">
+          <li class="contact-item">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></div>
+            <div class="contact-info">
+              <p class="contact-title">Email</p>
+              <a href="mailto:ryanmintoo@vt.edu" class="contact-link">ryanmintoo@vt.edu</a>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></div>
+            <div class="contact-info">
+              <p class="contact-title">Location</p>
+              <address>Blacksburg, Virginia</address>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-cap"/></svg></div>
+            <div class="contact-info">
+              <p class="contact-title">University</p>
+              <p class="contact-link">Virginia Tech</p>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg></div>
+            <div class="contact-info">
+              <p class="contact-title">Graduating</p>
+              <time datetime="2028-05">May 2028</time>
+            </div>
+          </li>
+        </ul>
+        <div class="separator"></div>
+        <ul class="social-list">
+          <li class="social-item"><a href="https://www.linkedin.com/in/ryan-mintoo/" class="social-link" aria-label="LinkedIn" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg><span>LinkedIn</span></a></li>
+          <li class="social-item"><a href="https://github.com/ryanmintoo" class="social-link" aria-label="GitHub" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg><span>GitHub</span></a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <div class="main-content">
+
+      <!-- #NAVBAR -->
+      <nav class="navbar" aria-label="Sections">
+        <ul class="navbar-list">
+          <li class="navbar-item"><button type="button" class="navbar-link active" data-nav-link="about">About</button></li>
+          <li class="navbar-item"><button type="button" class="navbar-link" data-nav-link="resume">Resume</button></li>
+          <li class="navbar-item"><button type="button" class="navbar-link" data-nav-link="portfolio">Portfolio</button></li>
+          <li class="navbar-item"><button type="button" class="navbar-link" data-nav-link="blog">Blog</button></li>
+          <li class="navbar-item"><button type="button" class="navbar-link" data-nav-link="contact">Contact</button></li>
+        </ul>
+      </nav>
+
+      <!-- #ABOUT -->
+      <article class="about active" data-page="about">
+        <header><h2 class="h2 article-title">About me</h2></header>
+
+        <section class="about-text">
+          <p>I'm a Computer Science student at Virginia Tech with minors in AI and Mathematics. I like building software that makes messy, manual work simpler, from enterprise web apps to predictive analytics for industrial equipment.</p>
+          <p>I've interned as a software engineer in Dubai and founded a community recycling initiative. Lately I'm going deeper into data and FinTech. Away from the keyboard, I'm into sports and music 😄</p>
+        </section>
+
+        <section class="service">
+          <h3 class="h3 service-title">What I'm doing</h3>
+          <ul class="service-list">
+            <li class="service-item">
+              <div class="service-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Software development</h4>
+                <p class="service-item-text">Web and desktop applications with Java, C#, Python and JavaScript.</p>
+              </div>
+            </li>
+            <li class="service-item">
+              <div class="service-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">Data &amp; analytics</h4>
+                <p class="service-item-text">SQL, R and predictive analytics that turn raw data into decisions.</p>
+              </div>
+            </li>
+            <li class="service-item">
+              <div class="service-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg></div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">AI &amp; mathematics</h4>
+                <p class="service-item-text">Minoring in both to build a stronger foundation for intelligent systems.</p>
+              </div>
+            </li>
+            <li class="service-item">
+              <div class="service-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-coin"/></svg></div>
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">FinTech</h4>
+                <p class="service-item-text">A growing interest in how money moves and how software is changing it.</p>
+              </div>
+            </li>
+          </ul>
+        </section>
+
+        <section class="interests">
+          <h3 class="h3 interests-title">Extracurricular interests</h3>
+          <ul class="tag-list"><li>Football (Soccer)</li><li>Volleyball</li><li>Badminton</li><li>Table Tennis</li><li>Padel</li><li>Basketball</li></ul>
+        </section>
+      </article>
+
+      <!-- #RESUME -->
+      <article class="resume" data-page="resume">
+        <header class="resume-head">
+          <h2 class="h2 article-title">Resume</h2>
+          <a class="resume-link" href="https://drive.google.com/file/d/1AKNpHzNzvbKqY1JDu7XFrxBwTfAtxt1G/view?usp=sharing" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Full resume</span></a>
+        </header>
+
+        <section class="timeline">
+          <div class="title-wrapper">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-book"/></svg></div>
+            <h3 class="h3">Education</h3>
+          </div>
+          <ol class="timeline-list">
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Virginia Tech</h4>
+              <span>Expected May 2028</span>
+              <p class="timeline-text">B.S. in Computer Science, minors in AI and Mathematics. GPA 3.40/4.00. Dean’s List, Spring 2026.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="timeline">
+          <div class="title-wrapper">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-work"/></svg></div>
+            <h3 class="h3">Experience</h3>
+          </div>
+          <ol class="timeline-list">
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Software Engineer Intern, Enova by Veolia</h4>
+              <span>Jun 2026 — Aug 2026</span>
+              <p class="timeline-text">Migrated 2 legacy modules and 4 operational workflows to ASP.NET Core MVC, redesigned search across 200+ request categories, and built an HR data lookup and admin news workflow.</p>
+            </li>
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Industrial Software Intern, AVEVA</h4>
+              <span>Jun 2025 — Jul 2025</span>
+              <p class="timeline-text">Built predictive analytics features for equipment monitoring and proposed a digital twin solution that the client accepted.</p>
+            </li>
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Student Staff (Part-time), Virginia Tech Dining Services</h4>
+              <span>Oct 2024 — Mar 2025</span>
+              <p class="timeline-text">Provided operational support in a fast-paced campus environment while balancing academics, and worked with the team to keep service efficient and up to standard for a large student population.</p>
+            </li>
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Promotions Coordinator, EMAX</h4>
+              <span>Aug 2023 — Oct 2023</span>
+              <p class="timeline-text">Pitched and ran an audience engagement initiative that increased customer journey time and retention by 20%.</p>
+            </li>
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Founder, DRO Recycling</h4>
+              <span>Jan 2023 — May 2024</span>
+              <p class="timeline-text">Led a recycling initiative in a 400-family community and built a Java/SQL app to run collection logistics.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="timeline">
+          <div class="title-wrapper">
+            <div class="icon-box"><svg class="icon" aria-hidden="true"><use href="#i-heart"/></svg></div>
+            <h3 class="h3">Volunteering</h3>
+          </div>
+          <ol class="timeline-list">
+            <li class="timeline-item">
+              <h4 class="h4 timeline-item-title">Student Teacher, Parikrma Humanity Foundation</h4>
+              <span>Mar 2023</span>
+              <p class="timeline-text">Traveled to India to teach underprivileged children communication and creative arts.</p>
+            </li>
+          </ol>
+        </section>
+
+        <section class="skill">
+          <h3 class="h3 skills-title">My skills</h3>
+          <ul class="skills-list content-card">
+            <li class="skills-item">
+              <h4 class="h5">Programming languages</h4>
+              <ul class="tag-list"><li>Java</li><li>Python</li><li>C</li><li>C#</li><li>SQL</li><li>R</li><li>JavaScript</li><li>HTML/CSS</li></ul>
+            </li>
+            <li class="skills-item">
+              <h4 class="h5">Tools &amp; platforms</h4>
+              <ul class="tag-list"><li>MySQL</li><li>Git/GitHub</li><li>Linux</li><li>Visual Studio</li><li>VS Code</li></ul>
+            </li>
+          </ul>
+        </section>
+      </article>
+
+      <!-- #PORTFOLIO -->
+      <article class="portfolio" data-page="portfolio">
+        <header><h2 class="h2 article-title">Portfolio</h2></header>
+        <section class="projects">
+          <ul class="filter-list">
+            <li class="filter-item"><button type="button" class="active" data-filter-btn="all">All</button></li>
+            <li class="filter-item"><button type="button" data-filter-btn="software">Software</button></li>
+            <li class="filter-item"><button type="button" data-filter-btn="data">Data</button></li>
+            <li class="filter-item"><button type="button" data-filter-btn="community">Community</button></li>
+          </ul>
+
+          <div class="filter-select-box">
+            <button type="button" class="filter-select" data-select aria-expanded="false">
+              <div class="select-value" data-select-value>Select category</div>
+              <div class="select-icon"><svg class="icon" aria-hidden="true"><use href="#i-chevron"/></svg></div>
+            </button>
+            <ul class="select-list">
+              <li class="select-item"><button type="button" data-select-item="all">All</button></li>
+              <li class="select-item"><button type="button" data-select-item="software">Software</button></li>
+              <li class="select-item"><button type="button" data-select-item="data">Data</button></li>
+              <li class="select-item"><button type="button" data-select-item="community">Community</button></li>
+            </ul>
+          </div>
+
+          <ul class="project-list">
+            <li class="project-item active" data-filter-item data-category="software">
+              <button type="button" data-project data-detail="Moved 2 legacy modules and 4 operational workflows to ASP.NET Core MVC with C#, JavaScript, HTML and CSS, and redesigned search and decision trees across 200+ request, complaint and work-order categories.">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></div>
+                  <img src="images/work/enova.svg" alt="" loading="lazy">
+                </figure>
+                <h3 class="project-title">Enterprise App Migration</h3>
+                <p class="project-category">Software · Enova</p>
+              </button>
+            </li>
+            <li class="project-item active" data-filter-item data-category="data">
+              <button type="button" data-project data-detail="Programmed predictive analytics features and developed equipment-monitoring use cases in AVEVA Predictive Analytics to support condition monitoring and fault detection.">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></div>
+                  <img src="images/work/aveva.svg" alt="" loading="lazy">
+                </figure>
+                <h3 class="project-title">Predictive Equipment Monitoring</h3>
+                <p class="project-category">Data · AVEVA</p>
+              </button>
+            </li>
+            <li class="project-item active" data-filter-item data-category="data">
+              <button type="button" data-project data-detail="Identified data siloed across 4 systems and proposed a unified digital twin targeting up to 30% better blast accuracy for AECI Mining. The proposal was accepted and moved to implementation.">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></div>
+                  <img src="images/work/aeci.svg" alt="" loading="lazy">
+                </figure>
+                <h3 class="project-title">Digital Twin Proposal</h3>
+                <p class="project-category">Data · AVEVA</p>
+              </button>
+            </li>
+            <li class="project-item active" data-filter-item data-category="community">
+              <a href="https://github.com/ryanmintoo/dro-recycling" target="_blank" rel="noopener">
+                <figure class="project-img">
+                  <div class="project-item-icon-box"><svg class="icon" aria-hidden="true"><use href="#i-eye"/></svg></div>
+                  <img src="images/work/dro.svg" alt="" loading="lazy">
+                </figure>
+                <h3 class="project-title">Recycling Logistics App</h3>
+                <p class="project-category">Community · DRO Recycling</p>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </article>
+
+      <div class="modal-container" data-modal-container>
+        <div class="overlay" data-overlay></div>
+        <section class="project-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+          <button type="button" class="modal-close-btn" data-modal-close-btn aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+          <div class="modal-content">
+            <h4 class="h3 modal-title" id="modalTitle" data-modal-title></h4>
+            <p class="modal-category" data-modal-category></p>
+            <p data-modal-text></p>
+          </div>
+        </section>
       </div>
 
-      <div class="button toggle"><i class="fab fa-youtube"></i> Video</div>
-      <div class="slidedown">
-        <div class="description">
-          <h2>How to get ready for a study session</h2>
-          <p>Do you want to maximize your study efficiency? Here are some tips to help you get the most out of your study time!</p>
-          <a href="https://youtube.com/watch?v=aEG9NN2Aq38&feature=youtu.be" class="external-link" target="_blank">Watch</a>
-        </div>
-      </div>
+      <!-- #BLOG -->
+      <article class="blog" data-page="blog">
+        <header><h2 class="h2 article-title">Blog</h2></header>
+        <section class="blog-posts">
+          <ul class="blog-posts-list">
+            <li class="blog-post-item">
+              <a href="https://medium.com/@ryanmintoo/the-big-question-for-coders-ai-exponential-growth-or-complete-demise-6d2dfa6d85cc?source=friends_link&amp;sk=6c10a8902c6c4dc2be23b99860951b1f" target="_blank" rel="noopener">
+                <figure class="blog-banner-box"><img src="images/work/article.svg" alt="" loading="lazy"></figure>
+                <div class="blog-content">
+                  <div class="blog-meta"><p class="blog-category">Article · Medium</p></div>
+                  <h3 class="h3 blog-item-title">The Big Question for Coders: AI, Exponential Growth or Complete Demise?</h3>
+                  <p class="blog-text">Exploring the impact of AI on the future of coding and software development.</p>
+                </div>
+              </a>
+            </li>
+            <li class="blog-post-item">
+              <a href="https://soundcloud.com/casual-baluga/virginia-tech-and-social-media/s-GfKuMJfzSk7?utm_source=clipboard&amp;utm_medium=text&amp;utm_campaign=social_sharing&amp;si=dc1f94c4f21a4864868430eef6994818" target="_blank" rel="noopener">
+                <figure class="blog-banner-box"><img src="images/work/podcast.svg" alt="" loading="lazy"></figure>
+                <div class="blog-content">
+                  <div class="blog-meta"><p class="blog-category">Podcast · SoundCloud</p></div>
+                  <h3 class="h3 blog-item-title">Digital Media’s Impact on VT</h3>
+                  <p class="blog-text">The positives and negatives of social media use with regard to Virginia Tech.</p>
+                </div>
+              </a>
+            </li>
+            <li class="blog-post-item">
+              <a href="https://youtube.com/watch?v=aEG9NN2Aq38&amp;feature=youtu.be" target="_blank" rel="noopener">
+                <figure class="blog-banner-box"><img src="images/work/video.svg" alt="" loading="lazy"></figure>
+                <div class="blog-content">
+                  <div class="blog-meta"><p class="blog-category">Video · YouTube</p></div>
+                  <h3 class="h3 blog-item-title">How to Get Ready for a Study Session</h3>
+                  <p class="blog-text">Tips to help you get the most out of your study time.</p>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </section>
+      </article>
+
+      <!-- #CONTACT -->
+      <article class="contact" data-page="contact">
+        <header><h2 class="h2 article-title">Contact</h2></header>
+
+        <section class="mapbox">
+          <figure>
+            <iframe title="Map of Blacksburg, Virginia" src="https://www.google.com/maps?q=Blacksburg,+VA&amp;output=embed" width="400" height="300" loading="lazy" referrerpolicy="no-referrer"></iframe>
+          </figure>
+        </section>
+
+        <section class="contact-form">
+          <h3 class="h3 form-title">Contact Form</h3>
+          <form class="form" data-form>
+            <div class="input-wrapper">
+              <input type="text" name="fullname" class="form-input" placeholder="Full name" aria-label="Full name" required>
+              <input type="email" name="email" class="form-input" placeholder="Email address" aria-label="Email address" required>
+            </div>
+            <textarea name="message" class="form-input" placeholder="Your Message" aria-label="Your message" required></textarea>
+            <button class="form-btn" type="submit" disabled data-form-btn><svg class="icon" aria-hidden="true"><use href="#i-send"/></svg><span>Send Message</span></button>
+          </form>
+          <p class="form-note">Opens a draft in your email app.</p>
+        </section>
+      </article>
+
     </div>
-
-    <!-- Replace # with PDF from Google Docs, or replace the entire section with whatever you want. Or delete it! Or add another section below it!-->
-    <div class="section-header">
-      <h1>About me</h1>
-    </div>
-
-    <div class="links-container">
-  <a href="https://drive.google.com/file/d/1AKNpHzNzvbKqY1JDu7XFrxBwTfAtxt1G/view?usp=sharing" class="button button-background-color" target="_blank"><i class="fab fa-google-drive"></i> Resume</a>
-  <a href="https://www.linkedin.com/in/ryan-mintoo/" class="button button-background-color" target="_blank"><i class="fab fa-linkedin"></i> LinkedIn</a>
-</div>
-
-  </div>
-  <div class="footer">
-    <p>© Ryan Mintoo, 2026. Based on a design by <a
-        href="https://www.w3schools.com/howto/howto_website_create_linktree.asp" target="_blank">w3schools</a>.
-        Background photo by Resource Database on <a href="https://unsplash.com/photos/glitch-clouds-in-orange-sky-alwjMWpU-3A" target="_blank">Unsplash</a>.
-    </p>
-  </div>
-  <script type="text/javascript" src="js/slider.js"></script>
+  </main>
 </body>
 
 </html>
